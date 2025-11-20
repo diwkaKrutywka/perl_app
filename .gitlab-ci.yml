@@ -1,0 +1,76 @@
+# You can override the included template(s) by including variable overrides
+# SAST customization: https://docs.gitlab.com/ee/user/application_security/sast/#customizing-the-sast-settings
+# Secret Detection customization: https://docs.gitlab.com/user/application_security/secret_detection/pipeline/configure
+# Dependency Scanning customization: https://docs.gitlab.com/ee/user/application_security/dependency_scanning/#customizing-the-dependency-scanning-settings
+# Container Scanning customization: https://docs.gitlab.com/ee/user/application_security/container_scanning/#customizing-the-container-scanning-settings
+# Note that environment variables can be set in several places
+# See https://docs.gitlab.com/ee/ci/variables/#cicd-variable-precedence
+stages:
+  - test
+  - secret-detection
+  - build
+  - deploy
+
+variables:
+  SECRET_DETECTION_ENABLED: 'true'
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: "/certs"
+  REGISTRY: $CI_REGISTRY
+  IMAGE: $CI_REGISTRY_IMAGE
+  BRANCH_TAG: $CI_COMMIT_BRANCH
+  COMMIT_TAG: $CI_COMMIT_SHA
+
+secret_detection:
+  stage: secret-detection
+include:
+- template: Security/Secret-Detection.gitlab-ci.yml
+
+build:
+  stage: build
+  tags:
+    - docker
+    - shell
+  before_script:
+    - echo "$CI_JOB_TOKEN" | docker login -u "$CI_REGISTRY_USER" --password-stdin $CI_REGISTRY
+  script:
+    - docker build -f docker/Dockerfile -t $IMAGE:$COMMIT_TAG .
+    - docker push $IMAGE:$COMMIT_TAG
+    - docker tag $IMAGE:$COMMIT_TAG $IMAGE:$BRANCH_TAG
+    - docker push $IMAGE:$BRANCH_TAG
+  after_script:
+    - docker logout $CI_REGISTRY
+  only:
+    - main
+    - dev
+
+deploy-dev:
+  stage: deploy
+  tags:
+    - shell
+  image: curlimages/curl:latest
+  before_script:
+    - |
+      if [ -z "$PORTAINER_WEBHOOK" ] || [ -z "$PORTAINER_TOKEN" ]; then
+        echo "Missing required webhook variables"
+        exit 1
+      fi
+  script:
+    - curl --fail --max-time 30 -X POST "${PORTAINER_WEBHOOK}/${PORTAINER_TOKEN}"
+  only:
+    - dev
+
+deploy-main:
+  stage: deploy
+  tags:
+    - shell
+  image: curlimages/curl:latest
+  before_script:
+    - |
+      if [ -z "$PORTAINER_WEBHOOK_PROD" ] || [ -z "$PORTAINER_TOKEN_PROD" ]; then
+        echo "Missing required webhook variables"
+        exit 1
+      fi
+  script:
+    - curl --fail --max-time 30 -X POST "${PORTAINER_WEBHOOK_PROD}/${PORTAINER_TOKEN_PROD}"
+  only:
+    - main
