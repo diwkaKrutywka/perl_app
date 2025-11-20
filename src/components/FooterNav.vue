@@ -242,10 +242,6 @@
     }
   };
   
-  const handleQRClick = () => {
-   showStaticAd.value = true;
-  };
-  
   const closeStaticAd = () => {
    showStaticAd.value = false;
   };
