@@ -455,5 +455,23 @@ export default {
   open_keyboard: "Open keyboard",
   finish_session: "To finish",
   session_and_recording: "session and recording,",
-  press_stop_button: "press the Stop button"
+  press_stop_button: "press the Stop button",
+  more_info: "More info",
+  
+  // DoctorDetails.vue
+  doctor_details: "Doctor Information",
+  experience_years: "Experience",
+  category_degree: "Category/Degree",
+  education: "Education",
+  phone: "Phone",
+  area: "Area",
+  house_calls: "House Calls",
+  certificates: "Certificates",
+  rating: "Rating",
+  years: "years",
+  minutes: "minutes",
+  clinic: "Clinic",
+  notes: "Notes",
+  services: "Services",
+  how_to_get_appointment: "To get an appointment, please call the registry or submit an electronic application for the state service \"Call a doctor home\" through the e-government portal www.egov.kz if you have an electronic digital signature, or through the Damumed mobile application.",
 };

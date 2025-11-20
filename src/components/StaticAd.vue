@@ -50,7 +50,7 @@
           </div>
           
           <img src="../assets/med-icon.svg" alt="med-icon" class="w-40 sm:w-52 lg:w-60 h-12 sm:h-14 lg:h-16" />
-          <img src="../assets/yandex.svg" alt="dost" class="w-40 sm:w-52 lg:w-60 h-12 sm:h-14 lg:h-16 my-2" />
+          <!-- <img src="../assets/yandex.svg" alt="dost" class="w-40 sm:w-52 lg:w-60 h-12 sm:h-14 lg:h-16 my-2" /> -->
 
           <nav class="flex flex-col justify-between items-center bg-[#E8F4F2] w-full py-6 rounded-2xl" >
           <div class="text-center text-sm sm:text-base lg:text-lg font-bold  leading-tight my-3 sm:my-4" v-html="t('static_ad_title')">

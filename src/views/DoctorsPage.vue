@@ -44,12 +44,19 @@
                     <span class="font-bold"> пн. ср, пт<br/> 14:00-20:00<br/> вт, чт 8:00-14:00</span>
                   </div>
                   <div class="mt-2">
-                    <div 
+                    <div v-if="'services' in doctor && doctor.services && doctor.services.length > 0"
                       @click="openScheduleModal(doctor)"
                       class="book-appointment-btn border-2 border-[#11AE78] rounded-[20px] px-4 py-2 4k:px-6 4k:py-3 4k-plus:px-8 4k-plus:py-4 text-[#11AE78] font-bold text-sm 4k:text-base 4k-plus:text-lg hover:bg-[#11AE78] hover:text-white transition-colors"
                       style="border: 2px solid #11AE78 !important; color: #11AE78 !important; background-color: transparent !important;"
                     >
                       {{ $t('book_appointment') }}
+                    </div>
+                    <div v-else
+                      @click="openDoctorDetails(doctor)"
+                      class="book-appointment-btn border-2 border-gray-600 rounded-[20px] px-4 py-2 4k:px-6 4k:py-3 4k-plus:px-8 4k-plus:py-4 text-[#11AE78] font-bold text-sm 4k:text-base 4k-plus:text-lg hover:bg-[#11AE78] hover:text-white transition-colors"
+                      style="border: 2px solid #666666 !important; color: #666666 !important; background-color: transparent !important;"
+                    >
+                      {{ $t('more_info') }}
                     </div>
                   </div>
                 </div>
@@ -69,6 +76,13 @@
       v-model:visible="visible" 
       :doctor="doctor" 
       @booked="handleAppointmentBooked" 
+    />
+    
+    <!-- Модалка деталей врача -->
+    <DoctorDetails 
+      v-model:visible="showDoctorDetails" 
+      :doctor="selectedDoctorForDetails" 
+      @close="handleCloseDoctorDetails"
     />
     
     <!-- Модалка подтверждения записи -->
@@ -104,6 +118,7 @@ import FooterNav from "../components/FooterNav.vue";
 import CheckIin from "./CheckIin.vue";
 import SchedulePage from "../components/SchedulePage.vue";
 import ApprovePage from "../components/ApprovePage.vue";
+import DoctorDetails from "../components/DoctorDetails.vue";
 import { useUserStore } from "../store/index";
 import { useI18n } from "vue-i18n";
 const route = useRoute();
@@ -131,6 +146,8 @@ const visible = ref(false);
 const doctor = ref<Doctor | null>(null);
 const showApprovePage = ref(false);
 const appointmentResult = ref<any>(null);
+const showDoctorDetails = ref(false);
+const selectedDoctorForDetails = ref<Doctor | SearchDoctor | null>(null);
 // Удалены колонки Ant Design - теперь используем кастомные таблицы
 
 
@@ -274,6 +291,17 @@ function closeApprovePage() {
   // Закрываем модалку расписания и очищаем состояние
   visible.value = false;
   doctor.value = null;
+}
+
+function openDoctorDetails(selectedDoctor: Doctor | SearchDoctor) {
+  // Просто передаем объект как есть - компонент DoctorDetails сам обработает оба типа
+  selectedDoctorForDetails.value = selectedDoctor as Doctor | SearchDoctor;
+  showDoctorDetails.value = true;
+}
+
+function handleCloseDoctorDetails() {
+  showDoctorDetails.value = false;
+  selectedDoctorForDetails.value = null;
 }
 
 
