@@ -149,7 +149,11 @@ const backspace = () => {
 const multiply = (iin: string, weights: number[]): number => {
   let result = 0;
   for (let i = 0; i < Math.min(iin.length, weights.length); i++) {
-    result += parseInt(iin[i]) * weights[i];
+    const digit = iin[i];
+    const weight = weights[i];
+    if (digit && weight !== undefined) {
+      result += parseInt(digit) * weight;
+    }
   }
   return result;
 };
@@ -173,12 +177,20 @@ const validateIin = () => {
   const w1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
   const w2 = [3, 4, 5, 6, 7, 8, 9, 10, 11, 1, 2];
   
-  let checkSum = multiply(iin.value, w1) % 11;
-  if (checkSum === 10) {
-    checkSum = multiply(iin.value, w2) % 11;
+  // В этом месте мы уже знаем, что iin.value имеет длину 12
+  const iinValue = iin.value;
+  if (!iinValue || iinValue.length !== 12) {
+    iinError.value = $t('auth_error_incorrect');
+    return false;
   }
   
-  if (checkSum !== parseInt(iin.value[11])) {
+  let checkSum = multiply(iinValue, w1) % 11;
+  if (checkSum === 10) {
+    checkSum = multiply(iinValue, w2) % 11;
+  }
+  
+  const lastDigit = iinValue[11];
+  if (!lastDigit || checkSum !== parseInt(lastDigit)) {
     iinError.value = $t('auth_error_incorrect');
     return false;
   }
