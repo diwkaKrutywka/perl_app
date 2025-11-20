@@ -115,7 +115,6 @@ import FooterNav from "../components/FooterNav.vue";
 import UnifiedVideo from "../components/UnifiedVideo.vue";
 import { ref, computed, nextTick, onMounted } from "vue";
 import { useRouter } from "vue-router";
-import { searchDoctors, type SearchDoctor } from "../api/search";
 
 const router = useRouter();
 
@@ -123,7 +122,6 @@ const router = useRouter();
 const searchQuery = ref('');
 const showKeyboard = ref(true); // Клавиатура открыта по умолчанию
 const isLoading = ref(false);
-const searchResults = ref<SearchDoctor[]>([]);
 
 // Состояние глобальной анимации
 const isGlobalAnimating = ref(true); // Начинаем со скрытого состояния
@@ -186,16 +184,11 @@ const performSearch = async () => {
     try {
       isLoading.value = true;
       
-      // Выполняем поиск
-      const results = await searchDoctors(searchQuery.value.trim());
-      searchResults.value = results;
-      
-      // Переходим на страницу врачей с результатами поиска
+      // Переходим на страницу врачей с поисковым запросом
       await router.push({
         name: 'DoctorsPage',
         query: {
-          search: searchQuery.value.trim(),
-          results: JSON.stringify(results)
+          search: searchQuery.value.trim()
         }
       });
       

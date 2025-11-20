@@ -113,7 +113,7 @@ import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 
 import { DoctorsApi, type Doctor } from "../api/doctors";
-import { type SearchDoctor } from "../api/search";
+import { type SearchDoctor, searchDoctors } from "../api/search";
 import FooterNav from "../components/FooterNav.vue";
 import CheckIin from "./CheckIin.vue";
 import SchedulePage from "../components/SchedulePage.vue";
@@ -155,13 +155,16 @@ const selectedDoctorForDetails = ref<Doctor | SearchDoctor | null>(null);
 
 // Загрузка данных ОСМС
 onMounted(async () => {
-  // Проверяем, есть ли результаты поиска
-  if (route.query.results) {
+  // Проверяем, есть ли поисковый запрос
+  if (searchQuery.value) {
     try {
-      searchResults.value = JSON.parse(route.query.results as string);
+      // Выполняем поиск по запросу, используя clinic_id из query или дефолтный '3'
+      const clinicIdForSearch = '4397b3cd-60e2-419f-a146-a060d0b58f0c';
+      searchResults.value = await searchDoctors(searchQuery.value, clinicIdForSearch);
       isSearchMode.value = true;
     } catch (error) {
-      // Если не удалось распарсить результаты, загружаем обычных врачей
+      console.error('❌ Ошибка при поиске врачей:', error);
+      // Если поиск не удался, загружаем обычных врачей
       fetchDoctors();
     }
   } else {
