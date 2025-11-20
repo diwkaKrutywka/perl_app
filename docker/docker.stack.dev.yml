@@ -35,10 +35,10 @@ services:
       labels:
         - "traefik.enable=true"
         - "traefik.docker.network=traefik_internal"
-        - "traefik.http.routers.pearl-front-dev-http.rule=Host(`${PREFIX}${DOMAIN}`)"
+        - "traefik.http.routers.pearl-front-dev-http.rule=Host(`${SUBDOMAIN}${DOMAIN}`)"
         - "traefik.http.routers.pearl-front-dev-http.entrypoints=web"
         - "traefik.http.routers.pearl-front-dev-http.middlewares=redirect-to-https"
-        - "traefik.http.routers.pearl-front-dev-https.rule=Host(`${PREFIX}${DOMAIN}`)"
+        - "traefik.http.routers.pearl-front-dev-https.rule=Host(`${SUBDOMAIN}${DOMAIN}`)"
         - "traefik.http.routers.pearl-front-dev-https.entrypoints=websecure"
         - "traefik.http.routers.pearl-front-dev-https.tls=true"
         - "traefik.http.routers.pearl-front-dev-https.tls.certresolver=letsencrypt"
