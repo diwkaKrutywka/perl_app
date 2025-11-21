@@ -445,5 +445,23 @@ export default {
   
   // StaticAd.vue
   static_ad_title: "Мұндай терминалды<br/>қалай тапсырыс беру керектігін<br/>білу үшін QR-кодты сканерлеңіз",
-  static_ad_close: "Жабу ×"
+  static_ad_close: "Жабу ×",
+  more_info: "Толығырақ",
+  
+  // DoctorDetails.vue
+  doctor_details: "Дәрігер туралы ақпарат",
+  experience_years: "Жұмыс тәжірибесі",
+  category_degree: "Категория/Дәреже",
+  education: "Білім",
+  phone: "Телефон",
+  area: "Участок",
+  house_calls: "Үйге шақыру",
+  certificates: "Сертификаттар",
+  rating: "Рейтинг",
+  years: "жыл",
+  minutes: "минут",
+  clinic: "Клиника",
+  notes: "Ескертпелер",
+  services: "Қызметтер",
+  how_to_get_appointment: "Қабылдауға жазылу үшін бірінші дәрігерге жазылыңыз.",
 };

@@ -448,5 +448,23 @@ export default {
   
   // StaticAd.vue
   static_ad_title: "Чтобы узнать как заказать<br/>такой терминал,<br/>отсканируйте QR-код",
-  static_ad_close: "Закрыть ×"
+  static_ad_close: "Закрыть ×",
+  more_info: "Подробнее",
+  
+  // DoctorDetails.vue
+  doctor_details: "Информация о враче",
+  experience_years: "Опыт работы",
+  category_degree: "Категория/Степень",
+  education: "Образование",
+  phone: "Телефон",
+  area: "Участок",
+  house_calls: "Выезд на дом",
+  certificates: "Сертификаты",
+  rating: "Рейтинг",
+  years: "лет",
+  minutes: "минут",
+  clinic: "Клиника",
+  notes: "Заметки",
+  services: "Услуги",
+  how_to_get_appointment: "Запись к данному специалисту, осуществляется через участкового врача.",
 };

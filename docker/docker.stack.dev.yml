@@ -35,16 +35,16 @@ services:
       labels:
         - "traefik.enable=true"
         - "traefik.docker.network=traefik_internal"
-        - "traefik.http.routers.patronage-front-dev-http.rule=Host(`${PREFIX}${DOMAIN}`)"
-        - "traefik.http.routers.patronage-front-dev-http.entrypoints=web"
-        - "traefik.http.routers.patronage-front-dev-http.middlewares=redirect-to-https"
-        - "traefik.http.routers.patronage-front-dev-https.rule=Host(`${PREFIX}${DOMAIN}`)"
-        - "traefik.http.routers.patronage-front-dev-https.entrypoints=websecure"
-        - "traefik.http.routers.patronage-front-dev-https.tls=true"
-        - "traefik.http.routers.patronage-front-dev-https.tls.certresolver=letsencrypt"
-        - "traefik.http.services.patronage-front-dev.loadbalancer.server.port=80"
-        - "traefik.http.services.patronage-front-dev.loadbalancer.healthcheck.path=/health"
-        - "traefik.http.services.patronage-front-dev.loadbalancer.healthcheck.interval=30s"
+        - "traefik.http.routers.pearl-front-dev-http.rule=Host(`${SUBDOMAIN}${DOMAIN}`)"
+        - "traefik.http.routers.pearl-front-dev-http.entrypoints=web"
+        - "traefik.http.routers.pearl-front-dev-http.middlewares=redirect-to-https"
+        - "traefik.http.routers.pearl-front-dev-https.rule=Host(`${SUBDOMAIN}${DOMAIN}`)"
+        - "traefik.http.routers.pearl-front-dev-https.entrypoints=websecure"
+        - "traefik.http.routers.pearl-front-dev-https.tls=true"
+        - "traefik.http.routers.pearl-front-dev-https.tls.certresolver=letsencrypt"
+        - "traefik.http.services.pearl-front-dev.loadbalancer.server.port=80"
+        - "traefik.http.services.pearl-front-dev.loadbalancer.healthcheck.path=/health"
+        - "traefik.http.services.pearl-front-dev.loadbalancer.healthcheck.interval=30s"
     healthcheck:
       test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/health"]
       interval: 30s
