@@ -41,7 +41,7 @@ const idleVideoSrc = videoAssets.idle;
 
 // Глобальные функции для управления модалкой из компонентов
 (window as any).showInactivityModal = () => {
-  showAdvertisement.value = true;
+  showAdvertisement.value = false;
 };
 (window as any).hideInactivityModal = () => {
   showAdvertisement.value = false;
@@ -108,7 +108,7 @@ watch(
       !showAdvertisement.value &&
       !hasOpenModals()
     ) {
-      showAdvertisement.value = true;
+      showAdvertisement.value = false;
     }
   },
   { immediate: true }

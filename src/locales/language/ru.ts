@@ -157,7 +157,7 @@ export default {
   l_Edit_children: "Редактировать информацию",
   l_Edit_pregnant: "Редактировать информацию",
   l_File_upload_failed: "Файл не загружен",
-  choose_service: "Выберите услугу или<br/> перейдите в чат с Асель<br/>для консультации",
+  choose_service: "Выберите услугу",
   make_appointment: "Запись<br/> на прием",
   help_center: "Справочная<br/> информация",
   ask_aigerim: "Спросить у Асель",
