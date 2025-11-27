@@ -157,7 +157,7 @@ const loadSpecialties = async () => {
   error.value = null;
 
   try {
-    const response = await SpecialtiesApi("4397b3cd-60e2-419f-a146-a060d0b58f0c/", {}, "GET");
+    const response = await SpecialtiesApi("fd212f15-2384-42eb-b792-76aaa1b0969f/", {}, "GET");
     
     console.log('API Response data:', response.data);
 
@@ -242,7 +242,7 @@ const selectSpecialty = (specialtyId: string) => {
   if (clinicSpecialty) {
     const queryParams = {
       clinic_specialty_id: clinicSpecialty.id,
-      clinic_id: "4397b3cd-60e2-419f-a146-a060d0b58f0c"
+      clinic_id: "fd212f15-2384-42eb-b792-76aaa1b0969f"
     };
     console.log('Navigating to doctors with params:', queryParams);
     

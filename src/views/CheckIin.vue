@@ -30,7 +30,7 @@
           <span class="text-black text-[1.25rem] font-bold">
             {{ $t('iin_value') }} {{ iin }}
           </span>
-          <div class="text-sm text-gray-600 font-medium">{{ $t('patient_section') }}</div>
+        
         </div>
 
       

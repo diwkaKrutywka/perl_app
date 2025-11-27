@@ -39,9 +39,9 @@ export function FaqApi<T = any>(
   data?: Record<string, any>,
   method: 'GET' | 'POST' = 'GET'
 ): Promise<AxiosResponse<T>> {
-  console.log('FaqApi called with method:', method, 'url:', `faq/by-clinic/4397b3cd-60e2-419f-a146-a060d0b58f0c/`)
+  console.log('FaqApi called with method:', method, 'url:', `faq/by-clinic/fd212f15-2384-42eb-b792-76aaa1b0969f/`)
   const config: AxiosRequestConfig = {
-    url: `faq/by-clinic/4397b3cd-60e2-419f-a146-a060d0b58f0c/`,
+    url: `faq/by-clinic/fd212f15-2384-42eb-b792-76aaa1b0969f/`,
     method
   }
 

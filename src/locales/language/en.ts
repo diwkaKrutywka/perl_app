@@ -154,7 +154,7 @@ export default {
   l_Edit_children: "Edit Information",
   l_Edit_pregnant: "Edit Information",
   l_File_upload_failed: "File upload failed",
-  choose_service: "Choose a service<br/>or<br/>go to chat with Aigerim<br/>for consultation",
+  choose_service: "Choose a service",
   make_appointment: "Make an<br/>appointment",
   help_center: "Help<br/>center",
   ask_aigerim: "Ask Aigerim",

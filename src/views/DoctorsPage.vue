@@ -159,7 +159,7 @@ onMounted(async () => {
   if (searchQuery.value) {
     try {
       // Выполняем поиск по запросу, используя clinic_id из query или дефолтный '3'
-      const clinicIdForSearch = '4397b3cd-60e2-419f-a146-a060d0b58f0c';
+      const clinicIdForSearch = 'fd212f15-2384-42eb-b792-76aaa1b0969f';
       searchResults.value = await searchDoctors(searchQuery.value, clinicIdForSearch);
       isSearchMode.value = true;
     } catch (error) {

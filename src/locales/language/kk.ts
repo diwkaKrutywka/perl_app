@@ -154,7 +154,7 @@ export default {
   l_Edit_children: "Ақпаратты өңдеу",
   l_Edit_pregnant: "Ақпаратты өңдеу",
   l_File_upload_failed: "Файл қосылмады",
-  choose_service: "Қызметті таңдаңыз немесе<br/>консультация үшін<br/>Асельмен чатқа өтіңіз",
+  choose_service: "Қызметті таңдаңыз",
   make_appointment: "Дәрігерге<br/>жазылу",
   help_center: "Көмек<br/>орталығы",
   ask_aigerim: "Асельден сұрау",

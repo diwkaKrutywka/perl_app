@@ -65,13 +65,7 @@
             <div class="info-value">{{ doctor.area }}</div>
           </div>
 
-          <!-- Выезд на дом -->
-          <div v-if="'house_calls' in doctor && doctor.house_calls !== undefined" class="info-item">
-            <div class="info-label">{{ $t('house_calls') }}:</div>
-            <div class="info-value">
-              {{ doctor.house_calls ? $t('yes') : $t('no') }}
-            </div>
-          </div>
+        
         </div>
 
         <!-- Расписание -->
