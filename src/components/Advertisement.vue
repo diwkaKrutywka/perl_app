@@ -44,15 +44,14 @@
         
         <img src="../assets/qr.svg" alt="qr" class="w-24 sm:w-28 lg:w-32 h-24 sm:h-28 lg:h-32" />
         
-        <a 
-          href="http://medcontact.ai" 
-          target="_blank"
-          class="text-green-700 font-bold text-sm hover:text-green-800 transition-colors mb-6"
+        <div 
+          @click.stop="openExternalLink('http://medcontact.ai')"
+          class="text-green-700 font-bold text-sm hover:text-green-800 transition-colors mb-6 cursor-pointer"
         >
         <span class="text-green-700 font-bold text-sm sm:text-base lg:text-lg hover:text-green-800 transition-colors">
           http://medcontact.ai
         </span>
-        </a>
+        </div>
         
         <nav class="flex justify-between items-center bg-[#E8F4F2] h-16 sm:h-16 lg:h-20 w-full">
         <!-- Кнопка закрытия -->
@@ -71,8 +70,14 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useSoundControl } from '../composables/useSoundControl'
+import { useExternalLink } from '../composables/useExternalLink'
 
 const { enableSound } = useSoundControl()
+const { openExternal } = useExternalLink()
+
+const openExternalLink = (url: string) => {
+  openExternal(url)
+}
 
 
 // Props

@@ -179,7 +179,8 @@ async function fetchDoctors() {
   
   console.log('Fetching doctors with params:', { 
     clinic_id: clinicId.value, 
-    clinic_specialty_id: clinicSpecialtyId.value 
+    clinic_specialty_id: clinicSpecialtyId.value ,
+    availability: 'terminal_only'
   });
   
   error.value = null;
@@ -187,7 +188,8 @@ async function fetchDoctors() {
   try {
     const params = { 
       clinic_id: clinicId.value, 
-      clinic_specialty_id: clinicSpecialtyId.value 
+      clinic_specialty_id: clinicSpecialtyId.value ,
+      availability: 'terminal_only'
     };
     const res = await DoctorsApi("", params, "GET");
     console.log('API Response:', res);
