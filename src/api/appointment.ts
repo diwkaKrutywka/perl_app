@@ -21,6 +21,7 @@ export interface GetScheduleSlotsParams {
   begin_reception_time: string; // ISO date-time string
   end_reception_time: string; // ISO date-time string
   iin: string; // 12 digits
+  clinic_id: string;
   org_healthcare_id: string;
   post_id: number; // Doctor post ID
   price_list_service_id: number;

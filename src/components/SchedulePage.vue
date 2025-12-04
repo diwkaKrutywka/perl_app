@@ -458,6 +458,7 @@ async function loadMonthSlots() {
       begin_reception_time: beginReceptionTime,
       end_reception_time: endReceptionTime,
       iin: userStore.iin,
+      clinic_id : 'fd212f15-2384-42eb-b792-76aaa1b0969f',
       org_healthcare_id: orgHealthcareId,
       post_id: postId,
       price_list_service_id: priceListServiceId,
