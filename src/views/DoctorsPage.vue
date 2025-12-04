@@ -6,7 +6,7 @@
       <CheckIin />
       <div class="flex-1 bg-[#E8F4F2] flex flex-col mt-2 rounded-t-xl">
         <div class="text-black font-bold text-xl 4k:text-2xl 4k-plus:text-3xl my-4">
-          {{ isSearchMode ? `${$t('search')} ${$t('results')}: "${searchQuery}"` : (doctors[0]?.specialty || $t('doctors')) }}
+          {{ isSearchMode ? `${$t('search')} ${$t('results')}: "${searchQuery}"` : (doctors[0]?.specialty || `${name}`) }}
         </div>
        
 
@@ -134,7 +134,9 @@ const clinicSpecialtyId = ref<string | null>(
 const clinicId = ref<string | null>(
   (route.query.clinic_id as string) || null
 );
-
+const name = ref<string | null>(
+  (route.query.name as string) || null
+);
 // Search results handling
 const searchQuery = ref<string | null>(
   (route.query.search as string) || null

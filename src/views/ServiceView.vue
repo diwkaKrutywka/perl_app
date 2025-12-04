@@ -242,7 +242,8 @@ const selectSpecialty = (specialtyId: string) => {
   if (clinicSpecialty) {
     const queryParams = {
       clinic_specialty_id: clinicSpecialty.id,
-      clinic_id: "fd212f15-2384-42eb-b792-76aaa1b0969f"
+      clinic_id: "fd212f15-2384-42eb-b792-76aaa1b0969f",
+      name: clinicSpecialty.shared_specialty.name
     };
     console.log('Navigating to doctors with params:', queryParams);
     
