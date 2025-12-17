@@ -70,10 +70,11 @@ import { useI18n } from "vue-i18n";
 import FooterNav from "../components/FooterNav.vue";
 import UnifiedVideo from "../components/UnifiedVideo.vue";
 
-const router = useRouter();
+import { useUserStore } from "../store/index";
+const userStore = useUserStore();
 const route = useRoute();
 const { locale } = useI18n();
-
+const router = useRouter();
 
 
 // Простая проверка и синхронизация языка
@@ -118,6 +119,7 @@ const startReturnAnimation = () => {
 
 // Принудительная синхронизация языка при монтировании
 onMounted(async () => {
+    userStore.clearIin()
   const savedLang = localStorage.getItem('currentLang') || 'kk';
   
   // Устанавливаем язык если он отличается

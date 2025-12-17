@@ -142,13 +142,13 @@ const openTherapistSchedule = async () => {
     router.push("/auth-page");
     return;
   }
-  
-  const therapist = await getTherapist();
-  if (therapist) {
-    doctor.value = therapist;
-    visible.value = true;
-  } else {
-    // Можно показать уведомление пользователю
+  else{
+     router.push({
+        name: 'DoctorsPage',
+        query: {
+          search: 'терапевт'
+        }
+      });
   }
 };
 

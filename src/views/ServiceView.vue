@@ -1,6 +1,6 @@
 <template>
-    <div class="h-screen flex flex-col overflow-hidden min-h-screen w-full ">
-     
+  <div class="h-screen flex flex-col overflow-hidden w-full">
+   
     <!-- Видео в правом верху (скрыто во время глобальной анимации) -->
     <div
       class="service-video-container fixed z-50"
@@ -14,25 +14,23 @@
         page-type="services"
       />
     </div>
-    <main class="flex-1 flex flex-col items-center justify-center px-4 py-2 sm:py-4 bg-white min-w-[100%]" >
 
+    <!-- Main content area -->
+    <main class="flex-1 flex flex-col items-center justify-start px-4 py-2 sm:py-4 bg-white w-full min-h-0">
       <CheckIin />
      
-      <div
-        class="flex-1 bg-[#E8F4F2] flex flex-col overflow-y-auto mt-2 rounded-t-xl min-w-[100%] "
-      >
+      <!-- Scrollable container -->
+      <div class="flex-1 bg-[#E8F4F2] flex flex-col mt-2 rounded-t-xl w-full min-h-0 overflow-hidden">
         <!-- Заголовок отделений - фиксированный -->
         <div class="p-4 flex-shrink-0">
           <p class="text-black font-bold text-xl mb-4">{{ $t('departments') }}</p>
         </div>
 
         <!-- Контент с прокруткой -->
-        <div class="flex-1 px-4 pb-24 sm:pb-28 lg:pb-32 4k:pb-36 4k-plus:pb-40 overflow-y-auto">
+        <div class="flex-1 overflow-y-auto px-4 pb-4 scrollable-area">
           <!-- Лоадер -->
           <div v-if="isLoading" class="flex justify-center py-8">
-            <div
-              class="animate-spin rounded-full h-8 w-8 border-b-2 border-[#11AE78]"
-            ></div>
+            <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-[#11AE78]"></div>
           </div>
 
           <!-- Ошибка загрузки -->
@@ -47,15 +45,15 @@
           </div>
 
           <!-- Список специальностей -->
-          <div v-else class="grid gap-3 pb-4">
+          <div v-else class="space-y-3 pb-20">
             <div
               v-for="(specialty, index) in specialties"
               :key="specialty.id"
               @click="selectSpecialty(specialty.id)"
-              class="specialty-button w-full flex justify-between items-center bg-gradient-to-r from-[#14865E] to-[#11AE78] hover:from-[#117A52] hover:to-[#0E9A6A] text-white font-medium py-4 px-6 rounded-2xl text-base sm:text-lg lg:text-xl 4k:text-xl 4k-plus:text-2xl transition-all duration-300 transform hover:scale-[1.02] shadow-md hover:shadow-lg"
+              class="specialty-button w-full flex justify-between items-center bg-gradient-to-r from-[#14865E] to-[#11AE78] hover:from-[#117A52] hover:to-[#0E9A6A] text-white font-medium py-4 px-6 rounded-2xl text-base sm:text-lg lg:text-xl 4k:text-xl 4k-plus:text-2xl transition-all duration-300 transform hover:scale-[1.02] shadow-md hover:shadow-lg cursor-pointer"
               :class="{ 'animate-specialty': showSpecialties }"
               :style="{
-                animationDelay: showSpecialties ? `${index * 150}ms` : '0ms',
+                animationDelay: showSpecialties ? `${index * 150}ms` : '0ms'
               }"
             >
               <span class="text-white font-medium text-md sm:text-md lg:text-lg 4k:text-xl 4k-plus:text-2xl">{{ specialty.name }}</span>
@@ -78,9 +76,12 @@
         </div>
       </div>
     </main>
+
+    <!-- Footer -->
     <FooterNav :showLanguageButton="true" />
   </div>
 </template>
+
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
 import { SpecialtiesApi } from "../api/specialties";
@@ -89,6 +90,7 @@ import UnifiedVideo from "../components/UnifiedVideo.vue";
 import { useRouter } from "vue-router";
 import CheckIin from "./CheckIin.vue";
 import { useI18n } from "vue-i18n";
+
 const router = useRouter();
 const { t: $t } = useI18n();
 
@@ -120,7 +122,6 @@ interface ClinicSpecialty {
   updated_date: string;
 }
 
-
 // Состояние для специальностей
 const specialties = ref<Specialty[]>([]);
 const clinicSpecialties = ref<ClinicSpecialty[]>([]);
@@ -128,23 +129,23 @@ const isLoading = ref(false);
 const error = ref<string | null>(null);
 
 // Состояние глобальной анимации
-const isGlobalAnimating = ref(true); // Начинаем со скрытого состояния
+const isGlobalAnimating = ref(true);
 
 // Состояние анимации специальностей
 const showSpecialties = ref(false);
 
 onMounted(() => {
-  loadSpecialties(); // Загружаем специальности при монтировании
+  loadSpecialties();
 
   // Показываем локальное видео сразу после исчезновения глобального
   setTimeout(() => {
     isGlobalAnimating.value = false;
-  }, 1200); // Появляется почти одновременно с исчезновением глобального
+  }, 1200);
 
   // Дополнительная гарантия скрытия глобального видео
   setTimeout(() => {
     (window as any).forceHideGlobalVideo?.();
-  }, 1400); // Двойная гарантия
+  }, 1400);
 });
 
 onUnmounted(() => {
@@ -167,14 +168,14 @@ const loadSpecialties = async () => {
       
       // Извлекаем специальности из вложенной структуры
       specialties.value = response.data.data.clinic_specialties
-        .filter((item: ClinicSpecialty) => item.is_active && item.shared_specialty.is_active) // Фильтруем только активные
+        .filter((item: ClinicSpecialty) => item.is_active && item.shared_specialty.is_active)
         .map((item: ClinicSpecialty) => ({
           id: item.shared_specialty.id,
           name: item.shared_specialty.name,
           description: item.shared_specialty.description
         }));
 
-      console.log('Processed specialties:', specialties.value); // Для отладки
+      console.log('Processed specialties:', specialties.value);
 
       // Запускаем анимацию появления кнопок с небольшой задержкой
       setTimeout(() => {
@@ -184,7 +185,6 @@ const loadSpecialties = async () => {
       // Проверяем альтернативные структуры данных
       if (response.data && response.data.data && Array.isArray(response.data.data)) {
         console.log('Data found in response.data.data:', response.data.data);
-        // Если данные приходят в response.data.data
         specialties.value = response.data.data
           .filter((item: any) => item.is_active && item.shared_specialty?.is_active)
           .map((item: any) => ({
@@ -200,7 +200,6 @@ const loadSpecialties = async () => {
         }, 300);
       } else if (response.data && Array.isArray(response.data)) {
         console.log('Data is direct array:', response.data);
-        // Если данные приходят как массив напрямую
         specialties.value = response.data
           .filter((item: any) => item.is_active && item.shared_specialty?.is_active)
           .map((item: any) => ({
@@ -255,10 +254,6 @@ const selectSpecialty = (specialtyId: string) => {
     console.error('Clinic specialty not found for specialtyId:', specialtyId);
   }
 };
-
-// const startService = () => {
-//   router.push("/language-selection");
-// };
 </script>
 
 <style scoped>
@@ -281,7 +276,6 @@ const selectSpecialty = (specialtyId: string) => {
   opacity: 0;
   transform: translateY(20px);
   transition: all 0.3s ease;
-
 }
 
 .specialty-button.animate-specialty {
@@ -297,5 +291,12 @@ const selectSpecialty = (specialtyId: string) => {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Enable smooth touch scrolling on mobile devices for the specialties list */
+.scrollable-area {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 </style>

@@ -1,24 +1,5 @@
 <template>
     <div class="">
-      <!-- QR-кнопка (относительно всей страницы, а не футера) -->
-      <!-- <div
-        v-if="props.showQR"
-        class="fixed bottom-[50px] md:bottom-[75px] 4k:bottom-[120px] 4k-plus:bottom-[140px] right-2 4k:right-6 4k-plus:right-8 z-10 bg-[#005F62] rounded-t-[40px] px-4 4k:px-5 4k-plus:px-6 py-6 4k:py-8 4k-plus:py-10 cursor-pointer transition-all duration-300 shadow-lg qr-animate w-auto"
-        @click="handleQRClick"
-      >
-        <div class="flex flex-col items-center text-white">
-          <span
-            class="text-xs xs:text-sm 4k:text-base 4k-plus:text-lg font-base mb-1 leading-tight text-center"
-            v-html="$t('qr_button_text')"
-          >
-          </span>
-          <img
-            src="../assets/bx_qr.svg"
-            alt="QR code"
-            class="w-8 h-8 sm:w-10 sm:h-10 4k:w-12 4k:h-12 4k-plus:w-16 4k-plus:h-16"
-          />
-        </div>
-      </div> -->
   
       <!-- Основной футер -->
       <div
